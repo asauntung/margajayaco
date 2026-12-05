@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BUM Desa Margajaya · Desa Margoyoso, Jepara</title>
+<meta name="description" content="BUM Desa Margajaya adalah badan usaha milik Desa Margoyoso, Kecamatan Kalinyamatan, Kabupaten Jepara. Bidang usaha, modal, pembagian hasil usaha, dan pengurusnya terbuka untuk warga.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0F4A35">
+<link rel="canonical" href="https://margajaya.co/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://margajaya.co/">
+<meta property="og:title" content="BUM Desa Margajaya · Desa Margoyoso, Jepara">
+<meta property="og:description" content="BUM Desa Margajaya adalah badan usaha milik Desa Margoyoso, Kecamatan Kalinyamatan, Kabupaten Jepara. Bidang usaha, modal, pembagian hasil usaha, dan pengurusnya terbuka untuk warga.">
+<meta property="og:locale" content="id_ID">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23F5B81C'/%3E%3Cpath d='M6 15c6-5 11 3 17-1s8-3 11-1M6 22c6-5 11 3 17-1s8-3 11-1M6 29c6-5 11 3 17-1s8-3 11-1' fill='none' stroke='%230E2A20' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* Rancangan: satu dunia terang (kertas buku kas desa) dengan hero hijau padi
+   bergaris terasering; angka selalu memakai huruf mono seperti buku kas;
+   kuning gabah hanya untuk hal yang paling penting di tiap bagian. */
+:root{
+  color-scheme: light;
+  --kertas:#EFF1E7;
+  --putih:#FBFCF7;
+  --tinta:#0E2A20;
+  --padi:#0F4A35;
+  --daun:#1E7A55;
+  --gabah:#F5B81C;
+  --redup:#4D6359;
+  --garis:rgba(14,42,32,.16);
+  --garis-terang:rgba(239,241,231,.2);
+  --f-judul:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;
+  --f-isi:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-angka:"DM Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --tepi:clamp(16px,4vw,44px);
+  --lebar:1200px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--kertas);color:var(--tinta);font-family:var(--f-isi);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+img,svg,canvas{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gabah);outline-offset:3px;border-radius:4px}
+.wadah{max-width:var(--lebar);margin-inline:auto;padding-inline:var(--tepi)}
+.angka{font-family:var(--f-angka);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.label{font-family:var(--f-angka);font-size:.75rem;letter-spacing:.09em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--f-judul);text-wrap:balance}
+h2{font-size:clamp(2rem,4.4vw,3.5rem);line-height:1;letter-spacing:-.035em;font-weight:700}
+h3{font-size:1.375rem;line-height:1.15;letter-spacing:-.02em;font-weight:700}
+
+/* tombol */
+.tombol{display:inline-flex;align-items:center;gap:.6em;padding:.85em 1.35em;border-radius:999px;font-weight:600;font-size:1rem;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .18s ease,background-color .18s ease,color .18s ease}
+.tombol svg{width:1em;height:1em;transition:transform .18s ease}
+.tombol:hover svg{transform:translateX(3px)}
+.tombol-utama{background:var(--gabah);color:var(--tinta)}
+.tombol-utama:hover{background:#FFCB3D}
+.tombol-garis{border-color:var(--garis-terang);color:var(--kertas)}
+.tombol-garis:hover{background:var(--kertas);color:var(--tinta)}
+.tombol-tinta{background:var(--tinta);color:var(--kertas)}
+.tombol-tinta:hover{background:var(--padi)}
+
+/* navigasi */
+.nav{position:sticky;top:0;z-index:20;background:var(--padi);color:var(--kertas);border-bottom:1px solid var(--garis-terang)}
+.nav-isi{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:68px}
+.merek{display:flex;align-items:center;gap:12px;text-decoration:none}
+.merek svg{width:38px;height:38px;flex:none}
+.merek b{font-family:var(--f-judul);font-size:1.3rem;font-weight:800;letter-spacing:-.03em;line-height:1;display:block}
+.merek span{font-family:var(--f-angka);font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;opacity:.7;display:block;margin-top:3px}
+.nav-tautan{display:flex;align-items:center;gap:clamp(14px,2.2vw,30px)}
+.nav-tautan a{text-decoration:none;font-size:.95rem;font-weight:500;opacity:.86;padding:6px 0;border-bottom:2px solid transparent;transition:opacity .15s,border-color .15s}
+.nav-tautan a:hover{opacity:1;border-color:var(--gabah)}
+.nav-tautan .tombol{opacity:1;padding:.6em 1.1em;font-size:.9rem;border:0}
+.nav-menu{display:none;min-height:44px;background:none;border:1.5px solid var(--garis-terang);border-radius:999px;padding:.5em 1em;font-weight:600;font-size:.9rem;color:var(--kertas);cursor:pointer}
+
+/* hero */
+.hero{position:relative;background:var(--padi);color:var(--kertas);overflow:hidden;isolation:isolate}
+#teras{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero-isi{padding-block:clamp(56px,9vw,120px) clamp(120px,14vw,190px)}
+.hero .label{display:inline-flex;align-items:center;gap:10px;color:var(--gabah)}
+.hero .label::before{content:"";width:28px;height:2px;background:var(--gabah)}
+.hero h1{font-size:clamp(2.75rem,8.6vw,7.25rem);line-height:.9;letter-spacing:-.045em;font-weight:800;margin-top:24px;max-width:11.5em}
+.hero h1 em{font-style:normal;color:var(--gabah)}
+.hero h1 span{display:block;animation:naik .8s cubic-bezier(.2,.7,.2,1) both}
+.hero h1 span:nth-child(2){animation-delay:.09s}
+@keyframes naik{from{transform:translateY(.28em);opacity:.25}to{transform:none;opacity:1}}
+.hero-lead{font-size:clamp(1.1rem,1.6vw,1.3rem);line-height:1.5;max-width:34em;margin-top:28px;color:rgba(239,241,231,.86)}
+.hero-aksi{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+
+/* pita angka */
+.pita{position:relative;z-index:2;margin-top:clamp(-96px,-8vw,-64px)}
+.pita-isi{display:grid;grid-template-columns:repeat(4,1fr);background:var(--putih);border:1px solid var(--garis);border-radius:20px;box-shadow:0 24px 60px -30px rgba(14,42,32,.45)}
+.pita-item{padding:clamp(20px,2.6vw,32px);border-left:1px solid var(--garis)}
+.pita-item:first-child{border-left:0}
+.pita-item .angka{font-size:clamp(1.45rem,2.9vw,2.6rem);font-weight:500;line-height:1;display:block;white-space:nowrap}
+.pita-item p{font-size:.92rem;color:var(--redup);margin-top:10px;line-height:1.4}
+.pita-item.utama{background:var(--gabah);border-radius:0 19px 19px 0;border-left:0}
+.pita-item.utama p{color:var(--tinta)}
+
+/* bagian */
+.bagian{padding-block:clamp(72px,10vw,136px)}
+.kepala{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(36px,5vw,64px)}
+.kepala .label{color:var(--daun);display:block;margin-bottom:16px}
+.kepala p{color:var(--redup);max-width:34em}
+
+/* unit usaha */
+.unit{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,40px);align-items:start}
+.unit-daftar{border-top:1.5px solid var(--tinta)}
+.unit-tab{display:grid;grid-template-columns:8.2em 1fr auto;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--garis);padding:20px 8px 20px 4px;cursor:pointer;transition:background-color .15s,padding .2s}
+.unit-tab .label{color:var(--redup)}
+.unit-tab b{font-family:var(--f-judul);font-size:clamp(1.2rem,2vw,1.6rem);font-weight:700;letter-spacing:-.025em;line-height:1.1}
+.unit-tab svg{width:20px;height:20px;opacity:.3;transition:transform .2s,opacity .2s}
+.unit-tab:hover{background:rgba(14,42,32,.045)}
+.unit-tab[aria-selected="true"]{background:var(--tinta);color:var(--kertas);padding-left:16px}
+.unit-tab[aria-selected="true"] .label{color:var(--gabah)}
+.unit-tab[aria-selected="true"] svg{opacity:1;transform:translateX(3px)}
+.unit-panel{scroll-margin-top:84px;background:var(--putih);border:1px solid var(--garis);border-radius:20px;padding:clamp(22px,3.2vw,44px);position:sticky;top:92px}
+.unit-panel .label{color:var(--daun)}
+.unit-panel h3{font-size:clamp(1.8rem,3.2vw,2.6rem);letter-spacing:-.035em;margin-top:10px;line-height:1}
+.unit-panel>p{margin-top:16px;color:var(--redup);max-width:36em}
+.unit-angka{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+.unit-angka div{border-top:1.5px solid var(--tinta);padding-top:12px}
+.unit-angka .angka{font-size:clamp(1.25rem,2.2vw,1.75rem);font-weight:500;display:block;line-height:1.1}
+.unit-angka span:last-child{font-size:.85rem;color:var(--redup);line-height:1.35;display:block;margin-top:6px}
+.tarif{margin-top:28px}
+.tarif li{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:11px 0;border-bottom:1px dashed var(--garis);font-size:.97rem}
+.tarif li .angka{white-space:nowrap;font-weight:500}
+.unit-kaki{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-top:28px}
+.unit-kaki p{font-size:.9rem;color:var(--redup)}
+
+/* gerai */
+.gerai{background:var(--putih);border-block:1px solid var(--garis)}
+.produk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.produk li{display:flex;flex-direction:column;border:1px solid var(--garis);border-radius:16px;overflow:hidden;background:var(--kertas);transition:transform .2s ease,box-shadow .2s ease}
+.produk li:hover{transform:translateY(-4px);box-shadow:0 18px 36px -22px rgba(14,42,32,.5)}
+.kemasan{aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:space-between;padding:18px 20px;background:var(--bg);color:var(--fg)}
+.kemasan .label{display:flex;justify-content:space-between;gap:8px;opacity:.85}
+.kemasan b{font-family:var(--f-judul);font-size:clamp(2.2rem,4.6vw,3.6rem);font-weight:800;letter-spacing:-.05em;line-height:.85}
+.produk-isi{display:flex;justify-content:space-between;gap:12px;align-items:flex-end;padding:16px 20px 18px}
+.produk-isi h3{font-size:1.08rem;letter-spacing:-.01em}
+.produk-isi p{font-size:.86rem;color:var(--redup);margin-top:2px}
+.produk-isi .angka{font-size:1.05rem;font-weight:500;white-space:nowrap}
+.gerai-kaki{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;margin-top:36px;padding-top:24px;border-top:1px solid var(--garis)}
+.gerai-kaki p{color:var(--redup);max-width:40em;font-size:.97rem}
+
+/* laporan */
+.laporan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+.kartu{background:var(--putih);border:1px solid var(--garis);border-radius:20px;padding:clamp(22px,3vw,40px)}
+.kartu h3{margin-bottom:6px}
+.kartu>p{color:var(--redup);font-size:.95rem}
+.batang{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(8px,1.6vw,20px);align-items:end;height:260px;margin-top:32px;border-bottom:1.5px solid var(--tinta);background:repeating-linear-gradient(to top,transparent 0 51px,var(--garis) 51px 52px)}
+.batang div{display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.batang i{display:block;background:var(--padi);border-radius:6px 6px 0 0;height:var(--t);transform-origin:bottom;animation:tumbuh .9s cubic-bezier(.2,.7,.2,1) both}
+.batang div:last-child i{background:var(--gabah)}
+.batang span{font-size:.85rem;text-align:center;padding-bottom:6px;font-weight:500}
+@keyframes tumbuh{from{transform:scaleY(.6)}to{transform:none}}
+.tahun{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(8px,1.6vw,20px);margin-top:8px;text-align:center;font-size:.8rem;color:var(--redup)}
+.bagi{display:flex;height:44px;border-radius:8px;overflow:hidden;margin-top:28px;gap:2px}
+.bagi i{flex:var(--p) 0 0;background:var(--w)}
+.buku{width:100%;border-collapse:collapse;margin-top:20px;font-size:.95rem}
+.buku th,.buku td{padding:11px 0;border-bottom:1px dashed var(--garis);text-align:left;font-weight:400;vertical-align:baseline}
+.buku td{text-align:right;white-space:nowrap;padding-left:12px}
+.buku th i{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--w);margin-right:10px}
+.buku tr.jumlah th,.buku tr.jumlah td{border-bottom:0;border-top:1.5px solid var(--tinta);font-weight:600}
+.buku td:nth-child(2){color:var(--redup);width:4.5em}
+.dokumen{margin-top:clamp(24px,4vw,48px);border-top:1.5px solid var(--tinta)}
+.dokumen li{display:grid;grid-template-columns:8em 1fr auto;gap:16px;align-items:baseline;padding:16px 4px;border-bottom:1px solid var(--garis)}
+.dokumen .label{color:var(--redup)}
+.dokumen b{font-weight:600}
+.dokumen span:last-child{font-size:.85rem;color:var(--redup);white-space:nowrap}
+
+/* alur */
+.alur{background:var(--padi);color:var(--kertas)}
+.alur .kepala .label{color:var(--gabah)}
+.alur .kepala p{color:rgba(239,241,231,.78)}
+.langkah{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));counter-reset:l}
+.langkah li{counter-increment:l;border-top:1.5px solid var(--garis-terang);padding:20px 20px 0 0;position:relative}
+.langkah li::before{content:counter(l,decimal-leading-zero);font-family:var(--f-angka);font-size:.8rem;color:var(--gabah);letter-spacing:.08em}
+.langkah li::after{content:"";position:absolute;top:-6px;left:0;width:10px;height:10px;border-radius:50%;background:var(--gabah)}
+.langkah h3{margin-top:14px;font-size:1.3rem}
+.langkah p{margin-top:8px;font-size:.93rem;color:rgba(239,241,231,.78);line-height:1.5}
+
+/* kabar */
+.kabar{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+.kabar article{display:flex;flex-direction:column;gap:12px}
+.kabar .utama{background:var(--tinta);color:var(--kertas);border-radius:20px;padding:clamp(24px,3.4vw,48px);justify-content:space-between;min-height:340px}
+.kabar .utama .label{color:var(--gabah)}
+.kabar .utama h3{font-size:clamp(1.7rem,3.2vw,2.7rem);letter-spacing:-.035em;line-height:1.02}
+.kabar .utama p{color:rgba(239,241,231,.8);max-width:34em}
+.kabar-sisi{display:flex;flex-direction:column}
+.kabar-sisi article{padding:24px 0;border-bottom:1px solid var(--garis)}
+.kabar-sisi article:first-child{border-top:1.5px solid var(--tinta)}
+.kabar-sisi .label{color:var(--daun)}
+.kabar-sisi p{color:var(--redup);font-size:.96rem}
+
+/* pengurus */
+.pengurus{background:var(--putih);border-block:1px solid var(--garis)}
+.orang{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.orang li{border-top:1.5px solid var(--tinta);padding-top:16px}
+.orang .inisial{width:64px;height:64px;border-radius:50%;background:var(--padi);color:var(--gabah);display:grid;place-items:center;font-family:var(--f-judul);font-weight:800;font-size:1.4rem;letter-spacing:-.03em;margin-bottom:18px}
+.orang li:nth-child(2) .inisial{background:var(--gabah);color:var(--tinta)}
+.orang .label{color:var(--daun)}
+.orang h3{font-size:1.12rem;margin-top:6px;letter-spacing:-.01em}
+.orang p{font-size:.88rem;color:var(--redup);margin-top:4px;line-height:1.4}
+
+/* kontak */
+.kontak{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px)}
+.kontak h2{margin-bottom:20px}
+.kontak>div>p{color:var(--redup);max-width:30em}
+.info{margin-top:32px;border-top:1.5px solid var(--tinta)}
+.info div{display:grid;grid-template-columns:8em 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--garis)}
+.info dt{font-family:var(--f-angka);font-size:.75rem;letter-spacing:.09em;text-transform:uppercase;color:var(--redup);padding-top:4px}
+.form{background:var(--putih);border:1px solid var(--garis);border-radius:20px;padding:clamp(22px,3vw,40px);display:grid;gap:18px;align-content:start}
+.form label{display:grid;gap:6px;font-size:.9rem;font-weight:600}
+.form input,.form select,.form textarea{background:var(--kertas);border:1.5px solid var(--garis);border-radius:10px;padding:.75em .9em;width:100%;font-weight:400;font-size:1rem}
+.form input:focus,.form select:focus,.form textarea:focus{outline:0;border-color:var(--daun);background:#fff}
+.form textarea{min-height:120px;resize:vertical}
+.form .tombol{justify-self:start}
+.form-status{font-size:.95rem;background:#E3EFD9;border-left:4px solid var(--daun);padding:14px 16px;border-radius:0 10px 10px 0}
+.form-status[hidden]{display:none}
+
+/* kaki */
+.kaki{background:var(--tinta);color:rgba(239,241,231,.78);padding-block:clamp(48px,6vw,80px) 32px;font-size:.93rem}
+.kaki-atas{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(2,minmax(0,1fr));gap:32px clamp(24px,5vw,72px)}
+.kaki .merek{color:var(--kertas);margin-bottom:18px}
+.kaki h3{font-family:var(--f-angka);font-size:.75rem;letter-spacing:.09em;text-transform:uppercase;font-weight:400;color:var(--gabah);margin-bottom:14px}
+.kaki li{padding:4px 0}
+.kaki li a{text-decoration:none}
+.kaki li a:hover{color:var(--kertas);text-decoration:underline}
+.kaki-bawah{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;margin-top:48px;padding-top:20px;border-top:1px solid var(--garis-terang);font-size:.82rem}
+
+/* layar sempit */
+@media (max-width:980px){
+  .nav-menu{display:block}
+  .nav-tautan{display:none;position:absolute;left:0;right:0;top:100%;background:var(--padi);flex-direction:column;align-items:stretch;gap:0;padding:8px var(--tepi) 20px;border-bottom:1px solid var(--garis-terang)}
+  .nav-tautan.buka{display:flex}
+  .nav-tautan a{padding:14px 0;border-bottom:1px solid var(--garis-terang);font-size:1.05rem}
+  .nav-tautan .tombol{margin-top:16px;justify-content:center;padding:.85em}
+  .kepala,.unit,.laporan,.kabar,.kontak{grid-template-columns:minmax(0,1fr)}
+  .unit-panel{position:static}
+  .produk{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .langkah{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 0}
+  .orang{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 20px}
+  .pita-isi{grid-template-columns:repeat(2,1fr)}
+  .pita-item:nth-child(3){border-left:0}
+  .pita-item:nth-child(n+3){border-top:1px solid var(--garis)}
+  .pita-item.utama{border-radius:0 0 19px 0}
+  .kaki-atas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kaki-atas>div:first-child{grid-column:1/-1}
+}
+@media (max-width:560px){
+  .produk,.langkah{grid-template-columns:minmax(0,1fr)}
+  .orang{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .unit-tab{grid-template-columns:1fr auto}
+  .unit-tab .label{grid-column:1/-1}
+  .unit-tab svg{grid-row:2;grid-column:2}
+  .unit-angka{grid-template-columns:minmax(0,1fr)}
+  .dokumen li{grid-template-columns:1fr;gap:4px}
+  .info div{grid-template-columns:1fr;gap:2px}
+  .batang{height:200px}
+  .batang span{font-size:.72rem}
+  .kemasan{aspect-ratio:auto;min-height:132px;gap:28px}
+  .buku tr{display:grid;grid-template-columns:1fr auto;border-bottom:1px dashed var(--garis);padding:10px 0}
+  .buku th,.buku td{border:0;padding:0}
+  .buku th{grid-column:1/-1;padding-bottom:2px}
+  .buku td{text-align:left;padding-left:20px}
+  .buku td:last-child{text-align:right}
+  .buku tr.jumlah{border-bottom:0;border-top:1.5px solid var(--tinta)}
+  .buku tr.jumlah th,.buku tr.jumlah td{border:0}
+  .buku tr.jumlah td{padding-left:0}
+  .kaki li a,.kaki li{padding:0}
+  .kaki li{padding:9px 0}
+  .kaki li a{display:block;margin:-9px 0;padding:9px 0}
+  .hero-aksi .tombol{flex:1 1 100%;justify-content:center}
+  .gerai-kaki .tombol,.unit-kaki .tombol{width:100%;justify-content:center}
+}
+@media (max-width:380px){
+  .nav .merek span{display:none}
+}
+@media (max-width:340px){
+  .pita-item{padding:16px 14px}
+  .orang{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+/* versi tayang */
+.modal-besar{font-size:clamp(1.9rem,4vw,2.9rem);font-weight:500;line-height:1;display:block;margin-top:24px}
+.rinci{margin-top:20px;border-top:1.5px solid var(--tinta)}
+.rinci div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:16px;padding:11px 0;border-bottom:1px dashed var(--garis);font-size:.95rem}
+.rinci dt{color:var(--redup)}
+.kartu .catatan{margin-top:20px;font-size:.9rem;color:var(--redup)}
+.sub{margin-top:clamp(40px,5vw,64px)}
+.sub+.dokumen{margin-top:20px}
+.dokumen.putus li{grid-template-columns:13em 1fr auto}
+.kbli-judul{margin-top:28px;display:block;color:var(--redup)}
+.tarif.kbli{margin-top:8px}
+.form-status .tombol{margin-top:12px}
+.info a{text-underline-offset:3px}
+@media (max-width:560px){
+  .rinci div{grid-template-columns:minmax(0,1fr);gap:2px}
+  .dokumen.putus li{grid-template-columns:1fr}
+  .buku.dua tr{grid-template-columns:1fr auto;align-items:baseline;gap:12px}
+  .buku.dua th{grid-column:auto;padding:0}
+  .buku.dua td{padding:0}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wadah nav-isi">
+    <a class="merek" href="#beranda" aria-label="BUM Desa Margajaya, ke awal halaman">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#F5B81C"/><path d="M6 15c6-5 11 3 17-1s8-3 11-1M6 22c6-5 11 3 17-1s8-3 11-1M6 29c6-5 11 3 17-1s8-3 11-1" fill="none" stroke="#0E2A20" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div><b>Margajaya</b><span>BUM Desa · Margoyoso, Jepara</span></div>
+    </a>
+    <button class="nav-menu" id="tombol-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="nav-tautan" id="menu" aria-label="Utama">
+      <a href="#bidang-usaha">Bidang usaha</a>
+      <a href="#laporan">Laporan terbuka</a>
+      <a href="#perjalanan">Perjalanan</a>
+      <a href="#pengurus">Pengurus</a>
+      <a class="tombol tombol-utama" href="#kontak">Hubungi kami</a>
+    </nav>
+  </div>
+</header>
+
+<main id="beranda">
+
+<section class="hero">
+  <canvas id="teras" aria-hidden="true"></canvas>
+  <div class="wadah hero-isi">
+    <p class="label">Badan Usaha Milik Desa · Margoyoso, Jepara</p>
+    <h1><span>Usaha milik desa.</span><span>Hasilnya <em>pulang ke warga.</em></span></h1>
+    <p class="hero-lead">BUM Desa Margajaya adalah badan usaha milik Desa Margoyoso, Kecamatan Kalinyamatan, Kabupaten Jepara. Modalnya dari desa, keputusannya di musyawarah desa, dan 40% hasil usahanya disetor ke kas desa.</p>
+    <div class="hero-aksi">
+      <a class="tombol tombol-utama" href="#bidang-usaha">Lihat bidang usaha <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="tombol tombol-garis" href="#laporan">Baca aturan mainnya</a>
+    </div>
+  </div>
+</section>
+
+<div class="pita">
+  <div class="wadah">
+    <div class="pita-isi">
+      <div class="pita-item"><span class="angka">6</span><p>bidang usaha dalam Anggaran Dasar</p></div>
+      <div class="pita-item"><span class="angka">Rp 161,5 jt</span><p>modal yang disertakan desa</p></div>
+      <div class="pita-item"><span class="angka">15%</span><p>hasil usaha untuk kegiatan sosial</p></div>
+      <div class="pita-item utama"><span class="angka">40%</span><p>hasil usaha disetor ke kas desa sebagai pendapatan asli desa</p></div>
+    </div>
+  </div>
+</div>
+
+<section class="bagian" id="bidang-usaha">
+  <div class="wadah">
+    <div class="kepala">
+      <div><span class="label">Bidang usaha</span><h2>Enam bidang usaha, satu pemilik: Desa Margoyoso.</h2></div>
+      <p>Bidang usaha ditetapkan dalam Anggaran Dasar Pasal 3. Pilih satu untuk melihat keterangannya dan kode usaha (KBLI) yang terdaftar.</p>
+    </div>
+    <div class="unit">
+      <div class="unit-daftar" role="tablist" aria-label="Bidang usaha" id="unit-daftar"></div>
+      <div class="unit-panel" role="tabpanel" id="unit-panel" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="bagian gerai" id="laporan">
+  <div class="wadah">
+    <div class="kepala">
+      <div><span class="label">Laporan terbuka</span><h2>Aturan mainnya tertulis, dan setiap warga boleh membacanya.</h2></div>
+      <p>Modal BUM Desa berasal dari uang desa. Karena itu asal modal, cara membagi hasil usaha, dan siapa yang berhak memutuskan diatur dalam Peraturan Desa.</p>
+    </div>
+    <div class="laporan">
+      <div class="kartu" style="background:var(--kertas)">
+        <h3>Modal dari desa</h3>
+        <p>Peraturan Desa Margoyoso Nomor 3 Tahun 2026, Pasal 6.</p>
+        <span class="angka modal-besar">Rp 161.511.100</span>
+        <dl class="rinci">
+          <div><dt>Sumber</dt><dd>APB Desa tahun anggaran 2025, Alokasi Dana Desa untuk ketahanan pangan</dd></div>
+          <div><dt>Peruntukan</dt><dd>Penguatan modal usaha program ketahanan pangan</dd></div>
+          <div><dt>Modal masyarakat</dt><dd class="angka">Rp 0</dd></div>
+          <div><dt>Evaluasi</dt><dd>Setiap tahun dalam Musyawarah Desa, berdasarkan laporan keuangan</dd></div>
+        </dl>
+      </div>
+      <div class="kartu" style="background:var(--kertas)">
+        <h3>Ke mana hasil usaha dibagi</h3>
+        <p>Anggaran Dasar Pasal 39 ayat (2).</p>
+        <div class="bagi" aria-hidden="true">
+          <i style="--p:40;--w:#F5B81C"></i><i style="--p:20;--w:#0F4A35"></i><i style="--p:15;--w:#1E7A55"></i><i style="--p:10;--w:#6FAE8C"></i><i style="--p:10;--w:#A9CDB6"></i><i style="--p:5;--w:#CFD8C6"></i>
+        </div>
+        <table class="buku dua">
+          <tbody>
+            <tr><th scope="row"><i style="--w:#F5B81C"></i>Pendapatan asli desa</th><td class="angka">40%</td></tr>
+            <tr><th scope="row"><i style="--w:#0F4A35"></i>Penghargaan kinerja pengurus dan pegawai</th><td class="angka">20%</td></tr>
+            <tr><th scope="row"><i style="--w:#1E7A55"></i>Sosial</th><td class="angka">15%</td></tr>
+            <tr><th scope="row"><i style="--w:#6FAE8C"></i>Pemupukan modal</th><td class="angka">10%</td></tr>
+            <tr><th scope="row"><i style="--w:#A9CDB6"></i>Penghargaan Penasihat</th><td class="angka">10%</td></tr>
+            <tr><th scope="row"><i style="--w:#CFD8C6"></i>Penghargaan Pengawas</th><td class="angka">5%</td></tr>
+            <tr class="jumlah"><th scope="row">Hasil usaha</th><td class="angka">100%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="catatan" style="margin-top:20px;color:var(--redup);max-width:44em">Direktur melapor tiap semester kepada Penasihat dan Pengawas, dan tiap tahun kepada Musyawarah Desa. Laporan tahunan akan dimuat di halaman ini setelah disampaikan dalam Musyawarah Desa.</p>
+
+    <h3 class="sub">Siapa yang berhak memutuskan</h3>
+    <ul class="dokumen putus">
+      <li><span class="label">Musyawarah Desa</span><b>Pinjaman Rp100 juta atau lebih</b><span>AD Pasal 32</span></li>
+      <li><span class="label">Musyawarah Desa</span><b>Kerja sama pengelolaan aset desa Rp100 juta atau lebih</b><span>AD Pasal 36</span></li>
+      <li><span class="label">Musyawarah Desa</span><b>Kemitraan usaha dengan warga di atas Rp50 juta</b><span>AD Pasal 37</span></li>
+      <li><span class="label">Musyawarah Desa</span><b>Rencana program kerja tahunan</b><span>AD Pasal 11</span></li>
+      <li><span class="label">Penasihat dan Pengawas</span><b>Pinjaman, kerja sama aset, dan kemitraan di bawah batas di atas</b><span>AD Pasal 32, 36, 37</span></li>
+    </ul>
+
+    <h3 class="sub">Dasar hukum</h3>
+    <ul class="dokumen putus">
+      <li><span class="label">2025</span><b>Pendirian BUM Desa Margajaya Desa Margoyoso</b><span>Perdes 3/2025</span></li>
+      <li><span class="label">2025</span><b>Anggaran Rumah Tangga</b><span>Peraturan Petinggi 2/2025</span></li>
+      <li><span class="label">22 Oktober 2025</span><b>Penyertaan modal desa</b><span>Perdes 7/2025</span></li>
+      <li><span class="label">10 Februari 2026</span><b>Sertifikat badan hukum</b><span class="angka">AHU-01338.AH.01.33.TAHUN 2026</span></li>
+      <li><span class="label">16 Juli 2026</span><b>Perubahan Anggaran Dasar</b><span>Perdes 2/2026</span></li>
+      <li><span class="label">16 Juli 2026</span><b>Perubahan penyertaan modal</b><span>Perdes 3/2026</span></li>
+      <li><span class="label">10 November 2026</span><b>Penetapan susunan pengurus</b><span>Keputusan Petinggi 36/2026</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="bagian alur">
+  <div class="wadah">
+    <div class="kepala">
+      <div><span class="label">Cara kerja BUM Desa</span><h2>Uang desa berputar di desa.</h2></div>
+      <p>BUM Desa bukan milik perorangan. Modalnya dari desa, keputusan besarnya di musyawarah, dan hasil usahanya kembali ke kas desa.</p>
+    </div>
+    <ol class="langkah">
+      <li><h3>Musyawarah desa</h3><p>Rencana program kerja disetujui dalam Musyawarah Desa.</p></li>
+      <li><h3>Penyertaan modal</h3><p>Desa menyertakan modal dari APB Desa lewat Peraturan Desa.</p></li>
+      <li><h3>Usaha dijalankan</h3><p>Direktur, Sekretaris, Bendahara, dan pegawai mengelola usaha sehari-hari.</p></li>
+      <li><h3>Hasil dibagi</h3><p>Pembagian mengikuti Anggaran Dasar, bukan keputusan pengurus.</p></li>
+      <li><h3>Kembali ke warga</h3><p>Empat puluh persen menjadi pendapatan asli desa, lima belas persen untuk sosial.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="bagian" id="perjalanan">
+  <div class="wadah">
+    <div class="kepala">
+      <div><span class="label">Perjalanan</span><h2>Tahun 2026: dari badan hukum sampai kemitraan dengan warga.</h2></div>
+      <p>Tonggak yang sudah dilalui BUM Desa Margajaya, menurut dokumen resmi desa.</p>
+    </div>
+    <div class="kabar">
+      <article class="utama">
+        <span class="label">15 Juli 2026 · Musyawarah Desa Khusus</span>
+        <div style="display:grid;gap:14px">
+          <h3>Empat belas keputusan diambil di Pendapa Balai Desa Margoyoso.</h3>
+          <p>Musyawarah menyepakati perubahan Anggaran Dasar, susunan pengurus, dan Program Ketahanan Pangan 2026. Hasilnya dituangkan dalam Berita Acara Nomor 142/2 Tahun 2026.</p>
+        </div>
+      </article>
+      <div class="kabar-sisi">
+        <article><span class="label">10 Februari 2026 · Badan hukum</span><h3>BUM Desa Margajaya resmi berbadan hukum</h3><p>Sertifikat terbit dengan nomor AHU-01338.AH.01.33.TAHUN 2026.</p></article>
+        <article><span class="label">17 Juli 2026 · Peraturan Desa</span><h3>Perubahan Anggaran Dasar dan penyertaan modal diundangkan</h3><p>Perdes Nomor 2 dan Nomor 3 Tahun 2026 mengatur ulang jenis usaha dan modal sebesar Rp161.511.100.</p></article>
+        <article><span class="label">10 November 2026 · Pengurus</span><h3>Susunan pengurus ditetapkan</h3><p>Keputusan Petinggi Margoyoso Nomor 36 Tahun 2026, berlaku sejak 17 Juli 2026.</p></article>
+        <article><span class="label">13 November 2026 · Peternakan</span><h3>Kemitraan budi daya entok dimulai</h3><p>Perjanjian kerja sama dengan warga desa ditandatangani.</p></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bagian pengurus" id="pengurus">
+  <div class="wadah">
+    <div class="kepala">
+      <div><span class="label">Pengurus</span><h2>Orang-orang yang diberi amanah.</h2></div>
+      <p>Susunan pengurus ditetapkan dengan Keputusan Petinggi Margoyoso Nomor 36 Tahun 2026. Masa jabatan Direktur lima tahun, dihitung sejak 17 Juli 2026.</p>
+    </div>
+    <ul class="orang">
+      <li><div class="inisial" aria-hidden="true">AK</div><span class="label">Penasihat</span><h3>Ahmad Abdul Kholik</h3><p>Petinggi Margoyoso</p></li>
+      <li><div class="inisial" aria-hidden="true">AR</div><span class="label">Direktur</span><h3>Ahmad Romli</h3><p>Pelaksana operasional</p></li>
+      <li><div class="inisial" aria-hidden="true">AA</div><span class="label">Sekretaris</span><h3>Arie Agung Setia Budi</h3><p>Dokumentasi keputusan dan arsip</p></li>
+      <li><div class="inisial" aria-hidden="true">NH</div><span class="label">Bendahara</span><h3>Noor Hidayah</h3><p>Pencatatan dan laporan keuangan</p></li>
+      <li><div class="inisial" aria-hidden="true">A</div><span class="label">Pengawas</span><h3>Arifin, ST.MM</h3><p>Menelaah laporan dan rencana kerja</p></li>
+      <li><div class="inisial" aria-hidden="true">ZD</div><span class="label">Pegawai</span><h3>Zulkifli Darwis Mh Saltut</h3></li>
+      <li><div class="inisial" aria-hidden="true">MH</div><span class="label">Pegawai</span><h3>M. Husni Afrizal</h3></li>
+    </ul>
+  </div>
+</section>
+
+<section class="bagian" id="kontak">
+  <div class="wadah kontak">
+    <div>
+      <span class="label" style="color:var(--daun);display:block;margin-bottom:16px">Kontak</span>
+      <h2>Datang ke sekretariat, atau tulis pesan.</h2>
+      <p>Tanya soal kemitraan, ajak kerja sama, atau sampaikan saran dan pengaduan.</p>
+      <dl class="info">
+        <div><dt>Sekretariat</dt><dd>Jl. Kauman 1, Demangan, Desa Margoyoso, Kecamatan Kalinyamatan, Kabupaten Jepara</dd></div>
+        <div><dt>WhatsApp</dt><dd><a class="angka" href="https://wa.me/6285195532266" target="_blank" rel="noopener">0851-9553-2266</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:halo@margajaya.co">halo@margajaya.co</a></dd></div>
+      </dl>
+    </div>
+    <form class="form" id="form-pesan" novalidate>
+      <h3>Kirim pesan lewat WhatsApp</h3>
+      <label for="f-nama">Nama<input id="f-nama" name="nama" autocomplete="name" required></label>
+      <label for="f-perlu">Keperluan
+        <select id="f-perlu" name="perlu">
+          <option>Kemitraan pertanian atau peternakan</option>
+          <option>Kerja sama usaha</option>
+          <option>Informasi umum</option>
+          <option>Saran atau pengaduan</option>
+          <option>Media dan liputan</option>
+        </select>
+      </label>
+      <label for="f-pesan">Pesan<textarea id="f-pesan" name="pesan" required></textarea></label>
+      <button class="tombol tombol-tinta" type="submit">Siapkan pesan <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <p class="form-status" id="form-status" role="status" hidden></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="kaki">
+  <div class="wadah">
+    <div class="kaki-atas">
+      <div>
+        <a class="merek" href="#beranda">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#F5B81C"/><path d="M6 15c6-5 11 3 17-1s8-3 11-1M6 22c6-5 11 3 17-1s8-3 11-1M6 29c6-5 11 3 17-1s8-3 11-1" fill="none" stroke="#0E2A20" stroke-width="2.6" stroke-linecap="round"/></svg>
+          <div><b>Margajaya</b><span>BUM Desa · Margoyoso, Jepara</span></div>
+        </a>
+        <p style="max-width:30em">BUM Desa Margajaya Margoyoso. Didirikan dengan Peraturan Desa Margoyoso Nomor 3 Tahun 2025, berbadan hukum sejak 10 Februari 2026.</p>
+        <p class="angka" style="margin-top:12px;font-size:.8rem">AHU-01338.AH.01.33.TAHUN 2026</p>
+      </div>
+      <div>
+        <h3>Bidang usaha</h3>
+        <ul><li>Pertanian dan pangan</li><li>Pergudangan dan lumbung pangan</li><li>Pengelolaan sampah</li><li>Peternakan</li><li>Jasa digital dan kreatif</li><li>Perdagangan dan acara</li></ul>
+      </div>
+      <div>
+        <h3>Jelajahi</h3>
+        <ul><li><a href="#bidang-usaha">Bidang usaha</a></li><li><a href="#laporan">Laporan terbuka</a></li><li><a href="#perjalanan">Perjalanan</a></li><li><a href="#pengurus">Pengurus</a></li><li><a href="#kontak">Kontak</a></li></ul>
+      </div>
+    </div>
+    <div class="kaki-bawah">
+      <span>© 2026 BUM Desa Margajaya</span>
+      <span>Jl. Kauman 1, Demangan, Margoyoso, Kalinyamatan, Jepara</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ---------- kontak: ubah di sini bila nomor berganti ---------- */
+const WA_ADMIN = "6285195532266";
+
+/* ---------- bidang usaha (Anggaran Dasar Pasal 3) ---------- */
+const UNIT = [
+  {huruf:"a", status:"Program 2026", nama:"Pertanian dan pangan",
+   isi:"Kemitraan tanam padi dengan petani Desa Margoyoso dalam Program Ketahanan Pangan 2026. Musyawarah Desa menetapkan alokasi paling banyak Rp45.000.000 untuk lini pertanian padi.",
+   kbli:[["Pertanian padi inbrida","01122"],["Pertanian jagung","01111"],["Jasa pascapanen","01630"],["Penggilingan padi dan penyosohan beras","10631"],["Perdagangan besar padi dan palawija","46201"],["Perdagangan besar beras","46311"]]},
+  {huruf:"b", status:"Program 2026", nama:"Pergudangan dan lumbung pangan",
+   isi:"Menyerap gabah petani, mengeringkan, menyimpan, lalu menjualnya. Alokasi Program Ketahanan Pangan 2026 untuk lini pergabahan paling banyak Rp45.000.000.",
+   kbli:[["Pergudangan dan penyimpanan lainnya","52109"]]},
+  {huruf:"c", status:"Menyusul", nama:"Pengelolaan sampah",
+   isi:"Pengumpulan sampah tidak berbahaya dari rumah dan tempat usaha. Bidang ini tercantum dalam Anggaran Dasar; pelaksanaannya diumumkan setelah diputuskan.",
+   kbli:[["Pengumpulan limbah atau sampah tidak berbahaya","38110"]]},
+  {huruf:"d", status:"Berjalan", nama:"Peternakan",
+   isi:"Kemitraan budi daya entok dengan warga desa berjalan sejak November 2026. BUM Desa menyertakan modal kepada warga pembudi daya sebagai mitra.",
+   kbli:[["Sapi potong","01411"],["Kambing potong","01442"],["Ayam ras pedaging","01461"],["Ayam ras petelur","01462"],["Ayam lokal","01464"],["Itik dan bebek","01465"]]},
+  {huruf:"e", status:"Menyusul", nama:"Jasa digital dan kreatif",
+   isi:"Produksi video dan jasa periklanan. Bidang ini tercantum dalam Anggaran Dasar; pelaksanaannya diumumkan setelah diputuskan.",
+   kbli:[["Produksi film, video, dan program televisi","59112"],["Aktivitas periklanan","73100"]]},
+  {huruf:"f", status:"Menyusul", nama:"Perdagangan dan penyelenggaraan acara",
+   isi:"Penjualan eceran beras dan bahan pangan, pameran, dan penyelenggaraan kegiatan olahraga. Pelaksanaannya diumumkan setelah diputuskan.",
+   kbli:[["Eceran makanan, minuman, dan tembakau","47112"],["Eceran beras","47241"],["Konvensi dan pameran bisnis","82300"],["Penyelenggaraan kegiatan olahraga","93191"]]}
+];
+const daftar = document.getElementById("unit-daftar");
+const panel = document.getElementById("unit-panel");
+const panah = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function pilihUnit(i, fokus){
+  [...daftar.children].forEach((t,k)=>{t.setAttribute("aria-selected", k===i); t.tabIndex = k===i?0:-1;});
+  const u = UNIT[i];
+  panel.setAttribute("aria-labelledby","unit-tab-"+i);
+  panel.innerHTML =
+    '<span class="label">'+u.status+'</span><h3>'+u.nama+'</h3><p>'+u.isi+'</p>'+
+    '<span class="label kbli-judul">Kode usaha terdaftar (KBLI 2025)</span>'+
+    '<ul class="tarif kbli">'+u.kbli.map(t=>'<li><span>'+t[0]+'</span><span class="angka">'+t[1]+'</span></li>').join("")+'</ul>'+
+    '<div class="unit-kaki"><p>Dasar: Anggaran Dasar Pasal 3 huruf '+u.huruf+'</p><a class="tombol tombol-tinta" href="#kontak">Tanya bidang ini '+panah+'</a></div>';
+  if(fokus) daftar.children[i].focus();
+}
+UNIT.forEach((u,i)=>{
+  const b = document.createElement("button");
+  b.className="unit-tab"; b.type="button"; b.id="unit-tab-"+i;
+  b.setAttribute("role","tab"); b.setAttribute("aria-controls","unit-panel");
+  b.innerHTML='<span class="label">'+u.status+'</span><b>'+u.nama+'</b>'+panah;
+  b.addEventListener("click",()=>{pilihUnit(i);if(matchMedia("(max-width:980px)").matches)panel.scrollIntoView({block:"start"});});
+  b.addEventListener("keydown",e=>{
+    if(e.key==="ArrowDown"||e.key==="ArrowRight"){e.preventDefault();pilihUnit((i+1)%UNIT.length,true);}
+    if(e.key==="ArrowUp"||e.key==="ArrowLeft"){e.preventDefault();pilihUnit((i+UNIT.length-1)%UNIT.length,true);}
+  });
+  daftar.appendChild(b);
+});
+pilihUnit(0);
+
+/* ---------- menu layar sempit ---------- */
+const tMenu = document.getElementById("tombol-menu"), menu = document.getElementById("menu");
+tMenu.addEventListener("click",()=>{const b=menu.classList.toggle("buka");tMenu.setAttribute("aria-expanded",b);tMenu.textContent=b?"Tutup":"Menu";});
+menu.addEventListener("click",e=>{if(e.target.closest("a")){menu.classList.remove("buka");tMenu.setAttribute("aria-expanded",false);tMenu.textContent="Menu";}});
+
+/* ---------- formulir: menyusun pesan WhatsApp, tidak menyimpan apa pun ---------- */
+const form = document.getElementById("form-pesan"), status = document.getElementById("form-status");
+form.addEventListener("submit",e=>{
+  e.preventDefault();
+  const kosong = [...form.querySelectorAll("[required]")].find(el=>!el.value.trim());
+  status.hidden = false;
+  if(kosong){status.textContent="Mohon isi kolom "+kosong.closest("label").firstChild.textContent.trim().toLowerCase()+" dulu.";kosong.focus();return;}
+  const teks = "Halo BUM Desa Margajaya.\n\nNama: "+form.nama.value.trim()+"\nKeperluan: "+form.perlu.value+"\n\n"+form.pesan.value.trim();
+  status.textContent = "Pesan sudah disusun. Tekan tombol di bawah untuk mengirimnya dari WhatsApp Anda.";
+  const a = document.createElement("a");
+  a.className = "tombol tombol-utama"; a.target = "_blank"; a.rel = "noopener";
+  a.href = "https://wa.me/"+WA_ADMIN+"?text="+encodeURIComponent(teks);
+  a.textContent = "Buka WhatsApp";
+  status.appendChild(document.createElement("br")); status.appendChild(a);
+});
+
+/* ---------- garis terasering di hero ---------- */
+(function(){
+  const c = document.getElementById("teras"), x = c.getContext("2d");
+  let W=0,H=0,t=0,jalan=false,lewati=false;
+  const diam = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function ukur(){
+    const r=c.getBoundingClientRect(), d=Math.min(window.devicePixelRatio||1,2);
+    W=r.width; H=r.height; c.width=Math.round(W*d); c.height=Math.round(H*d); x.setTransform(d,0,0,d,0,0); gambar();
+  }
+  function gambar(){
+    x.clearRect(0,0,W,H);
+    const n=Math.max(14,Math.round(H/24)), emas=Math.round(n*.58), sempit=W<720;
+    const g=x.createLinearGradient(0,0,W,0);
+    g.addColorStop(0,"rgba(175,222,196,"+(sempit?.10:.05)+")");
+    g.addColorStop(.45,"rgba(175,222,196,"+(sempit?.16:.12)+")");
+    g.addColorStop(1,"rgba(175,222,196,"+(sempit?.26:.5)+")");
+    const ge=x.createLinearGradient(0,0,W,0);
+    ge.addColorStop(0,"rgba(245,184,28,0)");
+    ge.addColorStop(.4,"rgba(245,184,28,"+(sempit?.3:.25)+")");
+    ge.addColorStop(1,"rgba(245,184,28,"+(sempit?.6:1)+")");
+    for(let i=-2;i<n+2;i++){
+      const y0=(i+.5)*H/n;
+      x.beginPath();
+      for(let px=-10;px<=W+10;px+=8){
+        const u=px/W, a=8+44*u;
+        const y=y0+Math.sin(u*5.4+i*.5+t*.22)*a*.55+Math.sin(u*11.7-i*.33+t*.15)*a*.2+Math.sin(u*2.1+i*.9)*a*.35;
+        if(px===-10) x.moveTo(px,y); else x.lineTo(px,y);
+      }
+      x.strokeStyle = i===emas?ge:g;
+      x.lineWidth = i===emas?2.4:1.3;
+      x.stroke();
+    }
+  }
+  function putar(){
+    if((lewati=!lewati) && c.getBoundingClientRect().bottom>0 && !document.hidden){t+=.032;gambar();}
+    requestAnimationFrame(putar);
+  }
+  ukur();
+  window.addEventListener("resize",ukur);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(ukur);
+  if(!diam && !jalan){jalan=true;requestAnimationFrame(putar);}
+})();
+</script>
+</body>
+</html>
